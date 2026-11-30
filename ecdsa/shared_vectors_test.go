@@ -32,10 +32,10 @@ type sharedVectors struct {
 }
 
 // Default relative to this package directory (go test sets the CWD to the
-// package dir), pointing at the sibling algovoi-rfc9421-conformance repo that holds
-// the shared vectors. Override with ALGOVOI_REFERENCE_ECDSA_VECTORS; when neither resolves,
-// the test skips rather than fails, so the suite stays green without that
-// third checkout.
+// package dir), pointing at the sibling algovoi-rfc9421-conformance repo that
+// holds the shared vectors. Override with ALGOVOI_REFERENCE_ECDSA_VECTORS; when
+// neither resolves, the test skips rather than fails, so the suite stays green
+// without that sibling checkout.
 const sharedVectorsPath = "../../algovoi-rfc9421-conformance/vectors/reference_ecdsa_v0.json"
 
 func runSharedVectors(t *testing.T, vectors []sharedVector, verify verifierFunc, label string) (pass, total int) {
