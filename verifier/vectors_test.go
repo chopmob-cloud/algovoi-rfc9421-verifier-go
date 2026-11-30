@@ -10,11 +10,11 @@ import (
 )
 
 // Default location of the frozen cross-language reference vectors: the
-// algovoi-rfc9421-conformance repo checked out alongside this one (go test sets the CWD to the
-// package dir, so this is relative to verifier/). Override with the
-// ALGOVOI_REFERENCE_VECTORS environment variable if it lives elsewhere. When
-// neither resolves, the frozen-vector tests skip rather than fail, so the suite
-// stays green without that third checkout.
+// algovoi-rfc9421-conformance repo checked out alongside this one (go test
+// sets the CWD to the package dir, so this is relative to verifier/). Override
+// with the ALGOVOI_REFERENCE_VECTORS environment variable if it lives
+// elsewhere. When neither resolves, the frozen-vector tests skip rather than
+// fail, so the suite stays green without that sibling checkout.
 const defaultVectorsPath = `../../algovoi-rfc9421-conformance/vectors/reference_vectors_v0.json`
 
 type sbInput struct {
