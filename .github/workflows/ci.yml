@@ -30,15 +30,23 @@ jobs:
           repository: chopmob-cloud/algovoi-rfc9421-conformance
           path: _conformance
 
+      # the vector suites resolve reference vectors as a SIBLING of this checkout
+      # (../../ from the go package dir, ../../../ from the crate manifest dir), so
+      # the corpus checkout above is not enough on its own: place a second checkout
+      # of the same repo next to the workspace instead of inside it.
+      - uses: actions/checkout@v4
+        with:
+          repository: chopmob-cloud/algovoi-rfc9421-conformance
+          path: ../algovoi-rfc9421-conformance
+
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
 
       # Full suite. The negative battery runs against the signed v3 corpus (all
-      # seven sections incl. rsa_verify); the repo's frozen-vector and
-      # shared-vector suites read reference vectors from the separate
-      # algovoi-rfc9421-verifier-multilang repo, which is not checked out here, so
-      # they skip cleanly rather than fail. Every self-contained unit test runs.
+      # seven sections incl. rsa_verify); the frozen-vector and shared-vector
+      # suites read reference vectors from algovoi-rfc9421-conformance checked
+      # out as a sibling above, so they run rather than skip.
       - name: go test (full suite; rfc9421_negative v3 against the signed corpus)
         env:
           ALGOVOI_NEGATIVE_V1: ${{ github.workspace }}/_conformance/corpus/rfc9421_negative_v3/rfc9421_negative_v3.json
